@@ -1,4 +1,4 @@
-# Tacet
+# Tacet <picture><source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg"><img src="assets/logo.svg" alt="Tacet logo" height="32"></picture>
 
 A fast, zero-knowledge CLI secret manager and environment injector compatible with **Bitwarden** and self-hosted **Vaultwarden** servers.
 
