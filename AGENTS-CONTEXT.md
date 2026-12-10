@@ -39,9 +39,12 @@ This document outlines the architecture, cryptographic pipelines, security invar
 
 ```text
 koishi/tacet/
+├── .github/
+│   └── workflows/
+│       └── build-binaries.yml  # Multi-platform release builds and tag release
 ├── Cargo.toml
 ├── scripts/
-│   └── build.sh                # Release build and ~/bin/ installation script
+│   └── build.sh                # Release build helper script
 ├── src/
 │   ├── lib.rs
 │   ├── bin/
@@ -228,3 +231,6 @@ cargo fmt --check
 # 4. Verify binary builds
 cargo build --bin tacet --bin tacetd
 ```
+
+Release builds are produced by `.github/workflows/build-binaries.yml`. Pushing a `v<version>` tag builds Linux and macOS binaries for x86_64 and ARM64, then publishes `tacet-v<version>-<os>-<arch>.tar.gz` archives with `SHA256SUMS.txt`. The tag must match the `Cargo.toml` package version; the workflow rejects mismatched tags. Both binaries report that version through `--version`.
+

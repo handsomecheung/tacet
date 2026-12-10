@@ -9,6 +9,7 @@ use tracing_subscriber::{layer::SubscriberExt, util::SubscriberInitExt};
 #[derive(Parser, Debug)]
 #[command(
     name = "tacetd",
+    version,
     about = "Tacet background secret custody daemon (Axum HTTP over UDS)"
 )]
 struct Args {

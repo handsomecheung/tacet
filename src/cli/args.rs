@@ -4,6 +4,7 @@ use std::path::PathBuf;
 #[derive(Parser, Debug)]
 #[command(
     name = "tacet",
+    version,
     about = "Fast, zero-knowledge secret manager and environment injector"
 )]
 pub struct Cli {

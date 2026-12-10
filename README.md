@@ -59,7 +59,14 @@ Tacet is built with a decoupled client-daemon architecture:
 
 ## Installation & Building
 
-Prerequisites: Rust 1.80+ (Cargo).
+Prebuilt archives for Linux and macOS (x86_64 and ARM64) are published on the
+[Releases](https://github.com/handsomecheung/tacet/releases) page. Each archive
+(`tacet-v<version>-<os>-<arch>.tar.gz`) contains both `tacet` and `tacetd`,
+accompanied by a `SHA256SUMS.txt` file. Windows is not supported because the
+daemon communicates exclusively over a Unix Domain Socket. Run `tacet --version`
+or `tacetd --version` to print the build's version, which matches `Cargo.toml`.
+
+Prerequisites for building from source: Rust 1.80+ (Cargo).
 
 ```bash
 # Option 1: Build release binaries via the helper script (does not install)
@@ -67,6 +74,9 @@ Prerequisites: Rust 1.80+ (Cargo).
 
 # Option 2: Build with cargo directly
 cargo build --release
+
+# Option 3: Cross-compile for another platform (after `rustup target add <target>`)
+cargo build --release --target aarch64-unknown-linux-gnu
 
 # The compiled binaries will be located at:
 # target/release/tacet
@@ -288,6 +298,7 @@ For attachments, `encoding=base64` and `encoding=hex` operate on the original by
 
 ```bash
 tacet [--socket <path>] <subcommand>
+tacet --version
 ```
 
 ### Session Management
